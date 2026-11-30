@@ -38,7 +38,8 @@ def checkout(tmp_path, monkeypatch):
     _git(root, "commit", "-qm", "b")
     subprocess.run([sys._base_executable, "-m", "venv", "--without-pip", str(root / ".venv")], check=True)
     site = next((root / ".venv" / "lib").glob("python*/site-packages"))
-    for name in ("pytest", "_pytest", "pluggy", "iniconfig", "packaging", "py.py", "pygments"):
+    for name in ("pytest", "_pytest", "pluggy", "iniconfig", "packaging", "py.py", "pygments",
+                 "tomli", "exceptiongroup", "typing_extensions.py"):  # pytest's Python 3.10 backports
         src = SITE / name
         if src.exists():
             (shutil.copytree if src.is_dir() else shutil.copy2)(src, site / name)
