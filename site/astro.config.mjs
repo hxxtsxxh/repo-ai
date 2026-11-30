@@ -34,7 +34,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image:alt', content: 'repo-ai: context before the change, evidence after it. A pass means the tests that ran observed a pass.' } },
         { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
         { tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE}${BASE}/og.png` } },
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#0e1211' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#0d1117' } },
         {
           // Make horizontally scrollable code blocks and tables reachable by keyboard
           // (WCAG 2.1.1; axe "scrollable-region-focusable"), only when they actually scroll.

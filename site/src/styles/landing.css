@@ -59,8 +59,10 @@ h3 {
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(1.55rem, 1.1rem + 1.8vw, 2.25rem);
-  font-weight: 650;
+  font-family: var(--ri-font-serif);
+  font-size: clamp(1.65rem, 1.15rem + 1.9vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.005em;
 }
 h3 {
   font-size: 1.08rem;
@@ -305,9 +307,10 @@ main:focus {
   margin-bottom: 0;
 }
 .hero__title {
-  font-size: clamp(2.2rem, 1.3rem + 4vw, 3.6rem);
+  font-family: var(--ri-font-serif);
+  font-size: clamp(2.4rem, 1.4rem + 4.2vw, 3.9rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   line-height: 1.04;
 }
 .hero__accent {
@@ -539,7 +542,7 @@ main:focus {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #2b3532;
+  background: #2a313a;
 }
 .term__tabs {
   display: flex;
@@ -552,7 +555,7 @@ main:focus {
   flex: 0 0 auto;
   font-family: var(--ri-font-mono);
   font-size: 0.8rem;
-  color: #b9c5c0;
+  color: #b1bac4;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 5px;
@@ -566,7 +569,7 @@ main:focus {
 }
 .term__tab[aria-selected='true'] {
   color: #ffffff;
-  border-color: #3c4b46;
+  border-color: #3d444d;
   background: rgba(98, 214, 166, 0.1);
 }
 .term__tab:focus-visible {
@@ -586,7 +589,7 @@ main:focus {
 .term__summary {
   padding: 0.9rem 1rem 0;
   font-size: 0.9rem;
-  color: #c9d3cf;
+  color: #c9d1d9;
 }
 .term__step {
   font-family: var(--ri-font-mono);
@@ -644,7 +647,7 @@ main:focus {
   color: #ff8f80;
 }
 .l--trim {
-  color: #8f9c97;
+  color: #8b949e;
   font-style: italic;
 }
 

@@ -6,6 +6,8 @@ description: Index a repository, get task context, verify a change in a sandbox 
 Everything on this page is offline and needs no agent or account. The output shown is real, captured with repo-ai
 0.12.7 from a small demo repository (a Python web app with three test files) by `scripts/record_transcripts.py`,
 trimmed where marked with `…`. Absolute paths are shortened to `.../demo`.
+Re-run with 0.12.9 on 2026-11-30: the output is the same apart from the version string, timestamps, file sizes
+and which coding agents happen to be installed on the machine.
 
 ## 1. Index the repository
 

@@ -12,6 +12,25 @@ works without the ones after it.
 | **Evidence** | `repo-ai verify` lists what a change touched and which tests can show a break; `verify --run` runs them sandboxed in a disposable copy and separates new failures from ones already present at the base commit | No | Only with `--run`, sandboxed |
 | **Agents** (optional, experimental) | `repo-ai do` plans a task offline and, only with explicit consent, asks a coding agent for a candidate in an isolated worktree, checks it against frozen tests, and leaves applying it to you | Only for live runs | Only with `--run`, sandboxed |
 
+## How a change is checked
+
+<figure class="ri-art">
+  <img class="ri-art__dark" src="/repo-ai/readme/architecture-dark.svg" alt="repo-ai pipeline: a diff or an agent's isolated worktree is indexed, mapped to the tests it can break, run in an OS sandbox and re-checked against the base commit, then reported as evidence" width="1200" height="250">
+  <img class="ri-art__light" src="/repo-ai/readme/architecture-light.svg" alt="" width="1200" height="250">
+</figure>
+
+A diff, or a coding agent's candidate in an isolated worktree, is mapped through the local index to the code units it
+changed and the tests linked to them. Those tests run in an OS sandbox (seatbelt on macOS, bubblewrap on Linux) in a
+disposable copy, and failures are re-checked at the base commit before anything is reported.
+
+<figure class="ri-art ri-art--wide">
+  <div class="ri-art__scroll" tabindex="0" role="region" aria-label="Recorded terminal session (scrolls sideways on narrow screens)">
+  <img class="ri-art__dark" src="/repo-ai/readme/session-dark.svg" alt="Recorded repo-ai 0.12.9 session on a two-file pytest project: init, verify selects test_calc.py for a change to mean(), verify --run passes it in the seatbelt sandbox and reports the source tree unchanged" width="1200" height="376">
+  <img class="ri-art__light" src="/repo-ai/readme/session-light.svg" alt="" width="1200" height="376">
+  </div>
+  <figcaption>A real session with repo-ai 0.12.9 on macOS: <code>calc.py</code> + <code>test_calc.py</code>, after editing <code>mean()</code>. Output trimmed, not reworded.</figcaption>
+</figure>
+
 ## Who it is for
 
 - Developers who want a quick, explainable answer to "which files and tests matter for this change?"

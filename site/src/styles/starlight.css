@@ -8,13 +8,13 @@
   --sl-color-accent-high: #a8f0cf;
 
   --sl-color-white: #ffffff;
-  --sl-color-gray-1: #e8ede9;
-  --sl-color-gray-2: #c4cec9;
-  --sl-color-gray-3: #a4b0ab;
-  --sl-color-gray-4: #5f6d68;
-  --sl-color-gray-5: #34433e;
-  --sl-color-gray-6: #18201e;
-  --sl-color-black: #0e1211;
+  --sl-color-gray-1: #e6edf3;
+  --sl-color-gray-2: #c9d1d9;
+  --sl-color-gray-3: #8b949e;
+  --sl-color-gray-4: #6e7681;
+  --sl-color-gray-5: #3a424c;
+  --sl-color-gray-6: #161b22;
+  --sl-color-black: #0d1117;
 }
 
 :root[data-theme='light'] {
@@ -22,14 +22,14 @@
   --sl-color-accent: #08704d;
   --sl-color-accent-high: #064a34;
 
-  --sl-color-white: #131816;
-  --sl-color-gray-1: #1f2724;
-  --sl-color-gray-2: #34403c;
-  --sl-color-gray-3: #4a5551;
-  --sl-color-gray-4: #6b7672;
-  --sl-color-gray-5: #bfbcb0;
-  --sl-color-gray-6: #ecebe3;
-  --sl-color-gray-7: #f6f5f0;
+  --sl-color-white: #1f2328;
+  --sl-color-gray-1: #24292f;
+  --sl-color-gray-2: #32383f;
+  --sl-color-gray-3: #59636e;
+  --sl-color-gray-4: #6e7781;
+  --sl-color-gray-5: #afb8c1;
+  --sl-color-gray-6: #eaeef2;
+  --sl-color-gray-7: #f6f8fa;
   --sl-color-black: #ffffff;
 }
 
@@ -83,4 +83,36 @@
   font-weight: 650;
   letter-spacing: -0.01em;
   color: var(--sl-color-white);
+}
+
+/* Display serif for page titles and section headings, matching the README artwork. */
+.sl-markdown-content :is(h1, h2),
+h1#_top {
+  font-family: var(--ri-font-serif);
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+/* Theme-paired README artwork (public/readme/*-dark.svg / *-light.svg). */
+.ri-art {
+  margin-block: 1.5rem;
+}
+.ri-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+:root[data-theme='light'] .ri-art__dark,
+:root:not([data-theme='light']) .ri-art__light {
+  display: none;
+}
+.ri-art__scroll {
+  overflow-x: auto;
+}
+@media (max-width: 50rem) {
+  .ri-art--wide img {
+    width: 760px;
+    max-width: none;
+  }
 }
