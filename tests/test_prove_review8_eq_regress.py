@@ -112,7 +112,7 @@ def test_r1_root_setup_cfg(tmp_path, edit_test):
     assert pp["verdict"]["state"] != "supported", summary(pp)
 
 
-TOML_READ = ("import os\nimport tomllib\n\n\ndef greeting():\n"
+TOML_READ = ("import os\ntry:\n    import tomllib\nexcept ModuleNotFoundError:  # Python 3.10\n    import tomli as tomllib\n\n\ndef greeting():\n"
              "    with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'pyproject.toml'),"
              " 'rb') as f:\n        return tomllib.load(f)['tool']['mypkg']['greeting']\n")
 

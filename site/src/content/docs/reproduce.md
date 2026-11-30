@@ -6,7 +6,7 @@ description: Exact commands to repeat repo-ai's real-project journeys yourself, 
 The claims on this site about real projects come from two preregistered studies whose harnesses are in the source
 tree. You can run both yourself and compare. Neither needs anything from us: no account, no key, no telemetry.
 
-| | offline journey | live journey |
+| Aspect | offline journey | live journey |
 |---|---|---|
 | Harness | `benchmarks/journey-offline-v2/run.py` | `benchmarks/journey-live-v1/run.py` |
 | What it shows | `verify` on 7 real upstream fixes in 4 projects: does it ever call a broken change safe? | `repo-ai do --agent claude` on 4 real upstream defects: candidate, frozen tests, hidden upstream oracle, apply and undo |
