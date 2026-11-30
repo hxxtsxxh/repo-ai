@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="repo-ai: Know what a change actually did before you trust it, whether a person or a coding agent wrote it.">
+<style>
+.ink{fill:#e6edf3} .muted{fill:#8b949e} .acc{fill:#62d6a6}
+.serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif} .sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif} .mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}
+.fade{animation:fade .9s ease-out both} .up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.draw{stroke-dasharray:1000;animation:draw 2.4s ease-out both}
+.flow{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes draw{from{stroke-dashoffset:1000}}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
+@keyframes tl0{0%,0.0%{width:0}6.8%,100%{width:520px}}
+@keyframes tl1{0%,9.3%{width:0}16.1%,100%{width:520px}}
+@keyframes tl2{0%,18.6%{width:0}25.4%,100%{width:520px}}
+@keyframes tl3{0%,28.0%{width:0}34.7%,100%{width:520px}}
+@keyframes tl4{0%,37.3%{width:0}44.1%,100%{width:520px}}
+@keyframes tl5{0%,46.6%{width:0}53.4%,100%{width:520px}}
+@keyframes tl6{0%,55.9%{width:0}62.7%,100%{width:520px}}
+@keyframes tl7{0%,65.3%{width:0}72.0%,100%{width:520px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#262c34"/></pattern></defs>
+<rect width="1200" height="340" rx="16" fill="#0d1117"/>
+<rect x="600" width="600" height="340" rx="16" fill="url(#dots)" opacity=".8"/>
+<rect x=".5" y=".5" width="1199" height="339" rx="16" fill="none" stroke="#262c34"/>
+<text x="56" y="82" class="mono acc up" font-size="13" font-weight="700" letter-spacing="2.2">PYTHON CLI · ON PYPI · LOCAL-FIRST</text>
+<text x="52" y="152" class="serif ink up" font-size="64" font-weight="700" style="animation-delay:.12s">repo-ai</text>
+<rect x="56" y="170" width="72" height="4" rx="2" fill="#62d6a6" class="up" style="animation-delay:.25s"/>
+<text x="56" y="205" class="sans ink up" font-size="21" style="animation-delay:0.35s">Know what a change actually did before you</text><text x="56" y="235" class="sans ink up" font-size="21" style="animation-delay:0.43s">trust it, whether a person or a coding agent</text><text x="56" y="265" class="sans ink up" font-size="21" style="animation-delay:0.51s">wrote it.</text>
+<text x="56" y="306" class="mono muted fade" font-size="12" style="animation-delay:.8s">pipx install repo-ai-cli</text>
+<g transform="translate(640,40)"><rect width="520" height="260" rx="10" fill="#11161d" stroke="#262c34"/><circle cx="18" cy="17" r="5" fill="#ff5f57"/><circle cx="36" cy="17" r="5" fill="#febc2e"/><circle cx="54" cy="17" r="5" fill="#28c840"/><line x1="0" y1="34" x2="520" y2="34" stroke="#262c34"/><clipPath id="c0"><rect x="14" y="44" height="22" width="520" style="animation:tl0 11.8s steps(40) infinite"/></clipPath><text x="18" y="60" clip-path="url(#c0)" class="mono" font-size="13" fill="#62d6a6">$ repo-ai init --agent none</text><clipPath id="c1"><rect x="14" y="68" height="22" width="520" style="animation:tl1 11.8s steps(40) infinite"/></clipPath><text x="18" y="84" clip-path="url(#c1)" class="mono" font-size="13" fill="#62d6a6">$ repo-ai verify</text><clipPath id="c2"><rect x="14" y="92" height="22" width="520" style="animation:tl2 11.8s steps(40) infinite"/></clipPath><text x="18" y="108" clip-path="url(#c2)" class="mono" font-size="13" fill="#8b949e">  calc.py  [source, modified, units: mean]</text><clipPath id="c3"><rect x="14" y="116" height="22" width="520" style="animation:tl3 11.8s steps(40) infinite"/></clipPath><text x="18" y="132" clip-path="url(#c3)" class="mono" font-size="13" fill="#8b949e">  test_calc.py  [static] imports calc.py</text><clipPath id="c4"><rect x="14" y="140" height="22" width="520" style="animation:tl4 11.8s steps(40) infinite"/></clipPath><text x="18" y="156" clip-path="url(#c4)" class="mono" font-size="13" fill="#62d6a6">$ repo-ai verify --run</text><clipPath id="c5"><rect x="14" y="164" height="22" width="520" style="animation:tl5 11.8s steps(40) infinite"/></clipPath><text x="18" y="180" clip-path="url(#c5)" class="mono" font-size="13" fill="#8b949e">  pass    test_calc.py (0.3s)</text><clipPath id="c6"><rect x="14" y="188" height="22" width="520" style="animation:tl6 11.8s steps(40) infinite"/></clipPath><text x="18" y="204" clip-path="url(#c6)" class="mono" font-size="13" fill="#8b949e">  PASSED: every selected test passed</text><clipPath id="c7"><rect x="14" y="212" height="22" width="520" style="animation:tl7 11.8s steps(40) infinite"/></clipPath><text x="18" y="228" clip-path="url(#c7)" class="mono" font-size="13" fill="#8b949e">  source tree unchanged</text></g>
+</svg>

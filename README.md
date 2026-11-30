@@ -1,73 +1,60 @@
-# repo-ai
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/hero-dark.svg">
+  <img alt="repo-ai: know what a change actually did before you trust it, whether a person or a coding agent wrote it" src=".github/readme/hero-light.svg" width="100%">
+</picture>
 
-**Know what a change actually did before you trust it.**
+**[Docs](https://hxxtsxxh.github.io/repo-ai/)** · **[PyPI](https://pypi.org/project/repo-ai-cli/)** · **[Releases](https://github.com/hxxtsxxh/repo-ai/releases)** · **[Changelog](CHANGELOG.md)**
 
-repo-ai is a local-first CLI for AI-assisted (and ordinary) software work. It indexes your
-repository offline, tells you what a change touches and which tests can show a break, runs
-those tests sandboxed in a disposable copy against the base commit, and reports exactly what
-was observed — never more. Coding agents are optional: when you opt in, repo-ai can drive
-them under isolation, frozen acceptance tests and explicit apply/undo.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/chips-dark.svg">
+  <img alt="60K lines of Python in src/; 3,543 tests collected by pytest; CI on Python 3.10 to 3.14 across Linux, macOS and Windows; 0.12.9 is the latest release on PyPI" src=".github/readme/chips-light.svg" width="100%">
+</picture>
 
-- **Context, offline.** Task-aware file shortlists, change impact, test links and "why"
-  explanations from a local index. No agent, model, daemon or network needed.
-- **Evidence, not vibes.** `verify --run` separates new failures from ones already at the
-  base, flags stale evidence, and says when a verdict rests only on static links.
-  `coverage` checks a requirement→test map you declare against the tests that actually
-  ran. A PASS means *the selected tests passed* — never *the task is correct*.
-- **Agents, if and when you want them.** `repo-ai do` runs a provider (Claude Code, Codex,
-  Antigravity, OpenCode with a local model, Bob) in an isolated worktree with an explicit cost ceiling. Tournaments abstain
-  instead of crowning an arbitrary winner; handoff capsules are integrity-checked; nothing
-  is applied without your command, and `undo` restores the bytes.
+## Why it exists
 
-> **Status: 0.9 is a beta.** The verification core is the most tested part (below). Many
-> commands are experimental and say so; the full matrix with evidence is in
-> [docs/STATUS.md](docs/STATUS.md). **Not yet demonstrated:** that repo-ai makes a coding
-> agent succeed more often than the same agent alone.
+A green checkmark from an agent, or from a hurried human, usually means "something passed", not "the change is safe". repo-ai is a local-first CLI that indexes your repository offline, works out which code units and tests a diff touches, runs those tests sandboxed in a disposable copy against the base commit, and reports exactly what was observed, never more. A PASS means *the selected tests passed*, not *the task is correct*.
 
-## Install
+Coding agents are optional. When you opt in, repo-ai drives them in isolated worktrees with frozen acceptance tests, a cost ceiling and explicit apply/undo.
 
-Python 3.10–3.14 on macOS, Linux or Windows. Runtime dependencies: `pathspec` (+ `tomli` on 3.10). The PyPI
-distribution is `repo-ai-cli` (`repo-ai` was taken by a similar name); the command and the Python package are
-`repo-ai` / `repo_ai`. If you installed a 0.9.0.devN pre-release wheel, remove it first: `pipx uninstall repo-ai`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/session-dark.svg">
+  <img alt="Recorded repo-ai session on a two-file pytest project: init, verify selects test_calc.py for a change to mean(), verify --run passes it in the seatbelt sandbox and confirms the source tree is unchanged" src=".github/readme/session-light.svg" width="100%">
+</picture>
+
+<sub>A real session with repo-ai 0.12.9 on macOS: `calc.py` + `test_calc.py`, after editing `mean()`. Output trimmed, not reworded.</sub>
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/architecture-dark.svg">
+  <img alt="repo-ai pipeline: a diff or an agent's isolated worktree is indexed, mapped to the tests it can break, run in an OS sandbox and re-checked against the base commit, then reported as evidence" src=".github/readme/architecture-light.svg" width="100%">
+</picture>
+
+- **Deterministic index, no model in the loop.** A scanner with a gitignore-style pipeline and secret quarantine feeds a parser (stdlib `ast` for Python, optional tree-sitter for other languages) and an analyzer for imports, manifests, frameworks, routes and test links. Everything lands in a SQLite FTS5 index with atomic writes and lock files ([`scanner.py`](src/repo_ai/scanner.py), [`parser.py`](src/repo_ai/parser.py), [`index.py`](src/repo_ai/index.py)).
+- **Test impact from changed units.** `verify` maps the diff to changed units, then to linked tests, and labels each link as static (imports, file names) or runtime (recorded with `verify --record`). The confidence level says which kind of evidence the verdict rests on ([`verify/select.py`](src/repo_ai/verify/select.py), [`verify/testmap.py`](src/repo_ai/verify/testmap.py)).
+- **Differential runs against the base.** Selected tests run per file or in batches under watchdog limits. Failures are re-checked at the base commit, so new failures are kept apart from failures that were already there ([`verify/engine.py`](src/repo_ai/verify/engine.py), [`verify/runner.py`](src/repo_ai/verify/runner.py)).
+- **Real OS sandboxes.** macOS uses `sandbox-exec` with a generated `(deny default)` seatbelt profile, and Linux uses bubblewrap with `--unshare-all` and a read-only root. Windows runs in podman or docker only. Each backend is probed before use, and a tree-integrity check confirms the working tree is unchanged afterwards ([`sandbox.py`](src/repo_ai/sandbox.py), [`verify/isolate.py`](src/repo_ai/verify/isolate.py)).
+- **Agents under constraint.** Provider adapters run Claude Code, Codex, Antigravity, OpenCode with a local model, or IBM Bob in an isolated worktree with fail-closed USD caps. Tournaments abstain unless exactly one distinct candidate passes. Handoff capsules are integrity-checked, and `apply`/`undo` leave receipts ([`providers/adapters.py`](src/repo_ai/providers/adapters.py), [`mission/runtime.py`](src/repo_ai/mission/runtime.py)).
+
+## Run it locally
+
+Python 3.10–3.14 on macOS, Linux or Windows. The runtime dependencies are `pathspec` and, on 3.10, `tomli`. The distribution is `repo-ai-cli` because `repo-ai` was already taken on PyPI. The command is still `repo-ai`.
 
 ```sh
-pipx install repo-ai-cli        # or: python -m pip install repo-ai-cli
-repo-ai --version               # the command is repo-ai
-```
-
-Stable [GitHub releases](https://github.com/hxxtsxxh/repo-ai/releases) also carry the wheel,
-sdist, `SHA256SUMS`, a CycloneDX SBOM and build-provenance attestations.
-
-## Two-minute first run (no agent)
-
-```sh
+pipx install repo-ai-cli           # or: python -m pip install repo-ai-cli
 cd your-git-project
 repo-ai quickstart                 # where you are and what to run next
-repo-ai init --agent none          # build the local index under .repo-ai/ (+ a .gitignore block)
+repo-ai init --agent none          # build the local index under .repo-ai/
 # ...edit some code...
-repo-ai verify                     # read-only: changed units, linked tests, confidence, the command
-repo-ai verify --run               # run them sandboxed in a disposable copy of the working tree
+repo-ai verify                     # read-only: changed units, linked tests, confidence
+repo-ai verify --run               # run them sandboxed in a disposable copy of the tree
 repo-ai evidence                   # does the last result still cover the working tree?
 ```
 
-Real output (trimmed) of `verify --run` on a two-file project (`calc.py`, `test_calc.py`) after editing `mean()`:
+`repo-ai uninstall --agent all` removes everything repo-ai created; add `--dry-run` to preview. For non-Python symbol extraction, install the extra with `pip install 'repo-ai-cli[ast]'`.
 
-```
-verifying 1 selected test file(s) in the seatbelt sandbox, in a disposable copy of the working tree…
-  command: pytest  [inferred from the test files]
-  pass    test_calc.py (0.3s)
-selected 1 of 1 test files; confidence MEDIUM: some of the change rests on static evidence only (imports or file names), not on runtime evidence
-
-PASSED: every selected test passed (the full suite was not run)
-  1 passed
-  source tree unchanged
-evidence saved; `repo-ai evidence` shows whether it still covers the working tree.
-This covers only the tests that ran; it is not proof the change is correct.
-```
-
-`repo-ai uninstall --agent all` removes everything repo-ai created (`--dry-run` shows it first).
-
-## With Claude Code
+<details>
+<summary><b>With Claude Code</b></summary>
 
 ```sh
 repo-ai init --agent claude        # CLAUDE.md block, skills, confidence-gated context hooks
@@ -75,8 +62,10 @@ claude                             # context arrives with each prompt when repo-
 ```
 
 repo-ai never adds permission allow-rules or `bypassPermissions`. Details: [docs/CLAUDE_CODE.md](docs/CLAUDE_CODE.md).
+</details>
 
-## Missions with coding agents (opt-in)
+<details>
+<summary><b>Missions with coding agents (opt-in)</b></summary>
 
 ```sh
 repo-ai agents list                # offline: what is installed; no model call
@@ -88,62 +77,58 @@ repo-ai apply <mission-id>         # explicit; re-verifies after applying
 repo-ai undo <mission-id>          # restores the original bytes
 ```
 
-Execution needs a clean committed checkout, explicit write paths, pytest or `node --test`,
-and a sandbox backend (macOS or Linux; missions are not supported on Windows). `--tournament codex,agy` runs independent candidates against the
-same frozen tests and abstains unless exactly one distinct candidate passes; `shortlist`
-explains an abstention. On a real suite with failures your task does not touch, `--expect-fix TEST` declares the
-tests the task must fix: the result is then `PASS_WITH_PRE_EXISTING_FAILURES`, listing what still fails, never a plain
-PASS. A candidate that deletes a docstring or comment stating a requirement is named in the result. Recipes: [docs/roadmap/REALITY-ENGINE-USAGE.md](docs/roadmap/REALITY-ENGINE-USAGE.md).
+Running a mission needs:
+
+- a clean, committed checkout;
+- explicit write paths;
+- pytest or `node --test`;
+- a sandbox backend (macOS or Linux; missions are not supported on Windows).
+
+`--tournament codex,agy` runs independent candidates against the same frozen tests. `--expect-fix TEST` declares which tests the task must fix on a suite that already has failures. The result is then `PASS_WITH_PRE_EXISTING_FAILURES`, never a plain PASS. Recipes: [docs/roadmap/REALITY-ENGINE-USAGE.md](docs/roadmap/REALITY-ENGINE-USAGE.md).
 
 | Provider | Through `repo-ai do` (isolated) | Notes |
 |---|---|---|
-| Claude Code | live, verified changes on small tasks (macOS) | its own login, never copied: `repo-ai agents setup claude`; file tools only; each run first checks, at no cost, that the session loads nothing else; hard USD cap |
-| OpenAI Codex CLI | live, verified changes on small tasks | runs under repo-ai's outer sandbox; cost UNKNOWN under subscription; its login token is readable by a model with shell access (disclosed) |
-| Antigravity `agy` | live on macOS only | cost UNKNOWN under subscription |
-| OpenCode + a local model | live on macOS, account-free, $0 (`repo-ai agents setup opencode`) | loopback-only network (on macOS it also admits the machine's own addresses and listening on every interface; see the security page), deny-by-default tools; small local models often fail (1 of 4 passed) and repo-ai refuses those runs |
+| Claude Code | live, verified changes on small tasks (macOS) | uses its own login, never copied; file tools only; hard USD cap |
+| OpenAI Codex CLI | live, verified changes on small tasks | runs under repo-ai's outer sandbox; cost UNKNOWN under a subscription |
+| Antigravity `agy` | live on macOS only | cost UNKNOWN under a subscription |
+| OpenCode + a local model | live on macOS, account-free, $0 | loopback-only network, deny-by-default tools; small local models often fail (1 of 4 passed) |
 | IBM Bob | live, verified changes on small tasks (earlier release) | hard USD cap supported |
 
-"Live" means a model-generated change was independently re-verified through repo-ai on this
-project's development machine, with small n. Your account, quota and platform decide what works for you;
-`agents route` reports it without spending anything.
+"Live" means a change generated by a model was independently re-verified through repo-ai on the project's development machine, with a small number of runs.
+</details>
 
-## Platforms
+## Limitations: what it does not claim
 
-| | macOS | Linux | Windows |
-|---|---|---|---|
-| Index, context, impact, plans | yes | yes | yes |
-| Sandboxed test runs (`verify --run`, missions) | seatbelt | bubblewrap | podman/docker container only (no host sandbox) |
-
-## What has and hasn't been measured
-
-- **Verify (held-out-7, frozen, independently labelled):** 0 false assurances in 127 failing
-  states across 5 pytest/`node --test` projects in containers; the working tree was unchanged
-  in 234/234 runs. Slower than the native suite on 3 of 5 small suites. Not qualified:
-  unittest, TypeScript, Jest/Vitest/Mocha.
-- **Agent benefit:** four small preregistered studies: abc-v1 (Bob, 4 tasks) was A 2/4 vs
-  B 3/4 — inconclusive at that n, with one repo-ai false green; abc-v2..v4 hit the ceiling (the
-  bare provider solved every task). An earlier 150-run Claude study found no difference (92%
-  plain vs 90%/88%). Comparative lift is **NOT_YET_DEMONSTRATED**.
-- **Retrieval:** strong on symbol names, weak on prose (recall@5 0.32 on natural-language
-  queries). See [docs/RETRIEVAL.md](docs/RETRIEVAL.md).
+- **Agent benefit is not demonstrated.** Preregistered studies found no lift. In a 150-run Claude study, plain Claude solved 92% of tasks, against 90% and 88% with repo-ai. The smaller Bob studies were inconclusive or hit the ceiling. The status is `NOT_YET_DEMONSTRATED` ([docs/STATUS.md](docs/STATUS.md)).
+- **Retrieval is weak on prose.** It is strong on symbol names, but recall@5 is 0.32 on natural-language and error-message queries ([docs/RETRIEVAL.md](docs/RETRIEVAL.md)).
+- **Verification is not always faster.** Verify was slower than the native suite on 3 of 5 small suites, at 1.44–2.31× ([benchmarks/speed-v1/RESULTS.md](benchmarks/speed-v1/RESULTS.md)).
+- **Runner coverage is narrow.** Only pytest and `node --test` are qualified. unittest, TypeScript and Jest/Vitest/Mocha are not.
+- **Some commands are experimental.** Many commands say so in `--help`. The full matrix, with the evidence for each command, is in [docs/STATUS.md](docs/STATUS.md).
 
 ## Safety and privacy
 
-Local only, no telemetry. Network use happens only on explicit commands (live missions,
-`--online` skill vetting, `sandbox pull`). Secrets are quarantined or shown as rule +
-`path:line`, never the value. Repository text is data, never instructions. Writes never
-leave the repository or follow symlinks. `repo-ai privacy audit` lists every store and
-whether it is committed. Threat model: [docs/SECURITY.md](docs/SECURITY.md),
-[docs/VERIFY-THREAT-MODEL.md](docs/VERIFY-THREAT-MODEL.md).
+repo-ai runs locally and sends no telemetry. It uses the network only on explicit commands: live missions, `--online` skill vetting and `sandbox pull`. Secrets are quarantined or reported as a rule plus `path:line`, never by value. Writes never leave the repository or follow symlinks. `repo-ai privacy audit` lists every store and whether it is committed. Threat model: [docs/SECURITY.md](docs/SECURITY.md), [docs/VERIFY-THREAT-MODEL.md](docs/VERIFY-THREAT-MODEL.md).
+
+Each release ships the wheel, the sdist, `SHA256SUMS` and a CycloneDX SBOM, with build-provenance attestations (`gh attestation verify <file> -R hxxtsxxh/repo-ai`). CI fails the build if research data ends up in a release artifact.
+
+## Stack
+
+| Layer | What |
+|---|---|
+| Core | Python 3.10–3.14, stdlib `ast` + `sqlite3` (FTS5), `pathspec`; optional tree-sitter |
+| Isolation | macOS seatbelt (`sandbox-exec`), Linux bubblewrap, podman/docker; git worktrees |
+| Test runners | pytest, `node --test` |
+| Quality | ruff (incl. security rules), mypy, GitHub Actions on Linux, macOS and Windows |
+| Docs site | Astro + MDX on GitHub Pages ([`site/`](site/)) |
 
 ## Documentation
 
-- [Getting started](docs/GETTING-STARTED.md) · [CLI reference](docs/CLI-REFERENCE.md) · [Full guide](docs/GUIDE.md)
-- [Verify](docs/VERIFY.md) · [Status matrix](docs/STATUS.md) · [Architecture](docs/ARCHITECTURE.md) · [Changelog](CHANGELOG.md)
+[Getting started](docs/GETTING-STARTED.md) · [CLI reference](docs/CLI-REFERENCE.md) · [Full guide](docs/GUIDE.md) · [Verify](docs/VERIFY.md) · [Status matrix](docs/STATUS.md) · [Architecture](docs/ARCHITECTURE.md)
 
-## Contributing, security, licence
+## Contributing, security, license
 
-[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) (report vulnerabilities
-privately) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SUPPORT.md](SUPPORT.md) ·
-MIT licence ([LICENSE](LICENSE)); bundled third-party evaluation tasks keep their own
-licences ([notices](docs/release/THIRD-PARTY-NOTICES.md)).
+[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) (report vulnerabilities privately) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) · [SUPPORT.md](SUPPORT.md)
+
+MIT license ([LICENSE](LICENSE)). Bundled third-party evaluation tasks keep their own licenses ([notices](docs/release/THIRD-PARTY-NOTICES.md)).
+
+Built by [Heet Shah](https://heettshahh.com).
