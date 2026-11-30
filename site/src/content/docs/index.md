@@ -25,8 +25,8 @@ disposable copy, and failures are re-checked at the base commit before anything 
 
 <figure class="ri-art ri-art--wide">
   <div class="ri-art__scroll" tabindex="0" role="region" aria-label="Recorded terminal session (scrolls sideways on narrow screens)">
-  <img class="ri-art__dark" src="/repo-ai/readme/session-dark.svg" alt="Recorded repo-ai 0.12.9 session on a two-file pytest project: init, verify selects test_calc.py for a change to mean(), verify --run passes it in the seatbelt sandbox and reports the source tree unchanged" width="1200" height="376">
-  <img class="ri-art__light" src="/repo-ai/readme/session-light.svg" alt="" width="1200" height="376">
+  <img class="ri-art__dark" src="/repo-ai/readme/session-dark.svg" alt="Recorded repo-ai 0.12.9 session on a two-file pytest project: init, verify selects test_calc.py for a change to mean(), verify --run passes it in the seatbelt sandbox and reports the source tree unchanged" width="1200" height="400">
+  <img class="ri-art__light" src="/repo-ai/readme/session-light.svg" alt="" width="1200" height="400">
   </div>
   <figcaption>A real session with repo-ai 0.12.9 on macOS: <code>calc.py</code> + <code>test_calc.py</code>, after editing <code>mean()</code>. Output trimmed, not reworded.</figcaption>
 </figure>

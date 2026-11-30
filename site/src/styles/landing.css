@@ -651,20 +651,7 @@ main:focus {
   font-style: italic;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .term--tabs .term__panel.is-in .l {
-    animation: line-in 0.32s ease-out both;
-    animation-delay: calc(var(--i) * 45ms);
-  }
-}
-@keyframes line-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+/* No entrance animations: content paints immediately. */
 
 /* ---------- architecture ---------- */
 .arch {
@@ -1145,34 +1132,8 @@ main:focus {
   color: var(--ri-fg);
 }
 
-/* ---------- motion: hero ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .vocab__item {
-    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-delay: calc(0.25s + var(--i) * 0.11s);
-  }
-  .hero__accent {
-    animation: underline 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes underline {
-  from {
-    background-size: 0% 0.08em;
-  }
-  to {
-    background-size: 100% 0.08em;
-  }
-}
+/* ---------- motion: hero ----------
+   None on purpose: entrance animations that start hidden made first paint feel choppy. */
 
 /* ---------- 404 ---------- */
 .notfound {
